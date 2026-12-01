@@ -1,0 +1,6 @@
+venv/
+__pycache__/
+*.pyc
+.env
+input.txt
+.DS_Store

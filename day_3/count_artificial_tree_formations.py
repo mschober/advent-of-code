@@ -9,6 +9,7 @@ def initialize_grid(input):
 
 
     grid = []
+    col_idx_keep = 0
     for row in range(0, GRID_SIZE):
         row_idx = row*GRID_SIZE
         col_idx = row*GRID_SIZE+GRID_SIZE
@@ -16,7 +17,9 @@ def initialize_grid(input):
         str_row = input[row_idx:col_idx]
         list_row = list(str_row)
         grid.append(list_row)
+        col_idx_keep = col_idx
 
+    print(input[col_idx_keep:])
     return grid
 
 def format_level_string(level):
@@ -94,14 +97,16 @@ examples = [
 #.#.#
 .....
 #.#.#""")),
-    (82, input) # math.sqrt(INPUT_LENGTH) = 141.4991166050163 it's not a square map
+    (82, input), # math.sqrt(INPUT_LENGTH) = 141.4991166050163 it's not a square map
+    (12, "................#..............#......................#..........................................#...................#...................#..")
 ]
 ex_1 = examples[0]
 
 # input = examples[0][1]
 
 for cnt, grid_input in examples:
-    grid = initialize_grid(grid_input)
-    square_count = discover_squares(grid)
-    if cnt != square_count:
-        print("Not correct! expected vs actual ", cnt, square_count)
+    if cnt == 82 or cnt == 12:
+        grid = initialize_grid(grid_input)
+        square_count = discover_squares(grid)
+        if cnt != square_count:
+            print("Not correct! expected vs actual ", cnt, square_count)

@@ -19,6 +19,10 @@ def initialize_grid(input):
         grid.append(list_row)
         col_idx_keep = col_idx
 
+    left_over_row = input[col_idx_keep:]
+    if left_over_row:
+        grid.append(left_over_row)
+
     print(input[col_idx_keep:])
     return grid
 
@@ -26,23 +30,25 @@ def format_level_string(level):
     return str(level) + "x" + str(level)
 
 def check_square_for_level(level, row, col, grid):
-    GRID_SIZE = len(grid)
+    GRID_HEIGHT = len(grid)
+    GRID_WIDTH = len(grid[row])
     adj_level = level-1
-    if level + col > GRID_SIZE or level + row > GRID_SIZE:
+    if level + col > GRID_WIDTH or level + row > GRID_HEIGHT:
         return 0
     is_square = '#' == grid[row][col] == grid[row][col+adj_level] == grid[row+adj_level][col] == grid[row+adj_level][col+adj_level]
     # print((row,col), format_level_string(level), is_square)
     return is_square
 
 def discover_squares(grid):
-    GRID_SIZE = len(grid)
+    GRID_HEIGHT = len(grid)
+    GRID_WIDTH = len(grid[0])
     g = grid # alias grid
     # print(g[0][0],g[0][4],g[4][0],g[4][4])
     square_count = 0
-    for row in range(0, GRID_SIZE):
-        for col in range(0, GRID_SIZE):
+    for row in range(0, GRID_HEIGHT):
+        for col in range(0, GRID_WIDTH):
                 # print(grid[row][col])
-            for level in range(2, GRID_SIZE+1):
+            for level in range(2, GRID_HEIGHT+1):
                 square_count += check_square_for_level(level, row, col, grid)
 
     print("square count ", square_count)
@@ -97,16 +103,20 @@ examples = [
 #.#.#
 .....
 #.#.#""")),
-    (82, input), # math.sqrt(INPUT_LENGTH) = 141.4991166050163 it's not a square map
+    (82, input.replace('\n', '')), # math.sqrt(INPUT_LENGTH) = 141.4991166050163 it's not a square map
     (12, "................#..............#......................#..........................................#...................#...................#..")
 ]
 ex_1 = examples[0]
 
 # input = examples[0][1]
 
+grid_keep = None
 for cnt, grid_input in examples:
-    if cnt == 82 or cnt == 12:
+    if cnt == 82:
         grid = initialize_grid(grid_input)
+        grid_keep = grid
         square_count = discover_squares(grid)
         if cnt != square_count:
             print("Not correct! expected vs actual ", cnt, square_count)
+
+grid

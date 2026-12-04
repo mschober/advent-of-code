@@ -1,20 +1,9 @@
 from shared.aoc_fetch import fetch_day_input
 import math
 
-input = fetch_day_input(3)[:]
-
-examples = [
-    (1, '#...#...............#...#'),
-    (30, '#'*25)
-]
-ex_1 = examples[0]
-
-# input = examples[0][1]
-
-
 def initialize_grid(input):
     # print(input)
-    print(len(input))
+    print("Input length ", len(input))
     INPUT_LENGTH = len(input)
     GRID_SIZE = int(math.sqrt(INPUT_LENGTH))
 
@@ -27,9 +16,8 @@ def initialize_grid(input):
         str_row = input[row_idx:col_idx]
         list_row = list(str_row)
         grid.append(list_row)
-    return grid
 
-grid = initialize_grid(input)
+    return grid
 
 def format_level_string(level):
     return str(level) + "x" + str(level)
@@ -55,5 +43,65 @@ def discover_squares(grid):
                 square_count += check_square_for_level(level, row, col, grid)
 
     print("square count ", square_count)
+    return square_count
+def format_example_cell(raw_grid_string):
+    return raw_grid_string.replace('\n', '')
 
-discover_squares(grid)
+input = fetch_day_input(3)[:]
+
+
+examples = [
+    (1, '#...#...............#...#'),
+    (30, '#'*25), 
+    (1, format_example_cell(""".#..#
+.....
+.....
+.#..#
+.....""")),
+    (1, format_example_cell(""".....
+.....
+.##..
+.##..
+.....""")),
+    (1, format_example_cell("""#.###
+.##.#
+##.##
+.#.#.
+.##.#""")),
+    (2, format_example_cell("""#..#
+.##.
+.##.
+#..#""")),
+    (2, format_example_cell("""#...#
+.....
+..#.#
+.....
+#.#.#""")),
+    (2, format_example_cell("""#...#..
+.......
+..#...#
+.......
+#...#..
+.......
+..#...#""")),
+    (2, format_example_cell(""".##..
+.##.#
+.....
+#.##.
+..##.""")),
+    (5, format_example_cell("""#.#.#
+.....
+#.#.#
+.....
+#.#.#""")),
+    (82, input) # math.sqrt(INPUT_LENGTH) = 141.4991166050163 it's not a square map
+]
+ex_1 = examples[0]
+
+# input = examples[0][1]
+
+for cnt, grid_input in examples:
+    grid = initialize_grid(grid_input)
+    square_count = discover_squares(grid)
+    if cnt != square_count:
+        print("Not correct! expected vs actual ", cnt, square_count)

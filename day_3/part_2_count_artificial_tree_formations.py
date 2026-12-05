@@ -45,13 +45,19 @@ def check_square_for_level(level, row, col, grid):
 def check_rotation_for_level(level, rot, row, col, grid):
     GRID_WIDTH = len(grid[row])
     adj_level = level-1
-    print("level, rotation ", level, rot)
+    # print("level, rotation ", level, rot) 
     if level < 3:
         return 0
+    if rot == 0 or rot == GRID_WIDTH - 1: #skip origin rotation and full rotation
+        # print("Should need to skip rotations")
+        return 0
+
+    
     def check_bounds(xy, label):
         is_oob = xy[0] < 0 or xy[0] >= GRID_WIDTH or xy[1] < 0 or xy[1] >= GRID_WIDTH
         if is_oob:
-            print(label + " oob ", xy)
+            # print(label + " oob ", xy)
+            pass
         return is_oob
 
     ri = (row, col+rot)
@@ -64,10 +70,10 @@ def check_rotation_for_level(level, rot, row, col, grid):
     # li = (row+adj_level, col+adj_level)
     # ui = (row+adj_level, col)
 
-    print("ri ", ri)
-    print("di ", di)
-    print("li ", li)
-    print("ui ", ui)
+    # print("ri ", ri)
+    # print("di ", di)
+    # print("li ", li)
+    # print("ui ", ui)
 
     cb = check_bounds
     if cb(ri, "ri") or cb(di, "di") or cb(li, "li") or cb(ui, "ui"):
@@ -78,12 +84,10 @@ def check_rotation_for_level(level, rot, row, col, grid):
     left  = grid[li[0]][li[1]]
     up    = grid[ui[0]][ui[1]]
 
-    print("right, down, left, up ", right, down, left, up)
+    # print("right, down, left, up ", right, down, left, up)
     is_square = '#' == right == down == left == up
-    print("is_square ", is_square)
-    # if rot == 0 or rot == GRID_WIDTH -1: #skip origin rotation and full rotation
-    #     print("Should need to skip rotations")
-    #     return 0
+    # print("is_square ", is_square)
+
     return is_square
 
 def discover_squares(grid):
@@ -96,15 +100,16 @@ def discover_squares(grid):
 
     g = grid # alias grid
     square_count = 0
-    print("grid")
-    print_grid(grid)
+    # print("grid")
+    # print_grid(grid)
     for row in range(0, GRID_HEIGHT):
         for col in range(0, GRID_WIDTH):
             for level in range(MIN_LEVEL, MAX_LEVEL):
                 square_count += check_square_for_level(level, row, col, grid)
-                print("min_r, max_r, g_w, row, col", MIN_ROTATION, MAX_ROTATION, GRID_WIDTH, row, col)
-                for rotation in range(MIN_ROTATION, MAX_ROTATION):
-                    square_count += check_rotation_for_level(level, rotation, row, col, grid)
+                # print("min_r, max_r, g_w, row, col", MIN_ROTATION, MAX_ROTATION, GRID_WIDTH, row, col)
+                if row == col == 0:
+                    for rotation in range(MIN_ROTATION, MAX_ROTATION):
+                        square_count += check_rotation_for_level(level, rotation, row, col, grid)
 
     print("square count ", square_count)
     return square_count
@@ -177,10 +182,58 @@ examples = [
 # .....
 # #....
 # ...#.""")
-    # (10, input)
-    (1, """.#.
-#.#
-.#.""")
+    # (369, input)sd
+#     (1, """.#.
+# #.#
+# .#."""),
+#     (1, """..#..
+# .....
+# #...#
+# .....
+# ..#.."""),
+    (1, """.#...
+....#
+.....
+#....
+...#."""),
+    (1, """..#..
+.....
+#...#
+.....
+..#.."""),
+    (1, """....#..
+.......
+#......
+.......
+......#
+.......
+..#...."""),
+    (6, """#..#..#
+.......
+.......
+#..#..#
+.......
+.......
+#..#..#"""),
+    (6, """..#....
+....#..
+.#....#
+...#...
+#....#.
+..#....
+....#.."""),
+    (5, """#.###
+.##.#
+##.##
+.#.#.
+.##.#"""),
+    (196, """#######
+#######
+#######
+#######
+#######
+#######
+#######""")
 ]
 
 input = examples[0][1]
